@@ -38,6 +38,8 @@
       height: 2.75rem; border-radius: 0.75rem; border: 1px solid var(--line); background: transparent;
     }
     .ghost { padding: 0 0.75rem; color: var(--muted); font-size: 0.875rem; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.75rem 1rem 0; }
+    .actions .ghost { width: 100%; color: var(--fg); background: var(--surface); font-size: 0.8125rem; }
     .solid { width: 100%; border: 0; background: var(--fg); color: var(--bg); font-size: 0.875rem; font-weight: 600; }
     .line { width: 100%; background: transparent; color: var(--fg); font-size: 0.875rem; font-weight: 600; }
     .line:disabled { border-color: var(--line); color: var(--faint); }
@@ -313,10 +315,10 @@
 
       let resetHtml = "";
       if (confirmReset) {
-        resetHtml = '<div class="overlay"><button class="backdrop" type="button" data-act="cancel-reset" aria-label="Cerrar"></button><div class="sheet" role="dialog" aria-modal="true"><h2>Reiniciar ' + esc(meta.label) + '</h2><p class="muted">Se borran las cubiertas ya controladas de este depósito. Olavarría, Córdoba y Polo no se mezclan.</p><div class="stack"><button class="solid" type="button" data-act="do-reset">Reiniciar control</button><button class="line" type="button" data-act="cancel-reset">Cancelar</button></div></div></div>';
+        resetHtml = '<div class="overlay"><button class="backdrop" type="button" data-act="cancel-reset" aria-label="Cerrar"></button><div class="sheet" role="dialog" aria-modal="true"><h2>Reiniciar stock · ' + esc(meta.label) + '</h2><p class="muted">Se borran las cubiertas ya controladas de este depósito y vuelven a la lista. Olavarría, Córdoba y Polo no se mezclan.</p><div class="stack"><button class="solid" type="button" data-act="do-reset">Reiniciar stock</button><button class="line" type="button" data-act="cancel-reset">Cancelar</button></div></div></div>';
       }
 
-      app.innerHTML = '<div class="top"><div><p class="eyebrow">Unión</p><h1>Control de stock</h1></div><button class="ghost" type="button" data-act="ask-reset"' + (doneCount === 0 ? " disabled" : "") + '><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reiniciar</button></div><header class="sticky"><div class="seg seg-3" role="tablist">' + DEPOTS.map((option) => '<button type="button" role="tab" data-act="depot" data-depot="' + option.id + '" aria-selected="' + (option.id === store.depot) + '">' + option.label + "</button>").join("") + '</div><p class="meta">' + esc(meta.source) + " · " + total + ' con stock</p><div class="bar" aria-hidden="true"><span style="width:' + progress + '%"></span></div><p class="progress-label">' + doneCount + " de " + total + ' controladas</p><div class="seg seg-2" role="tablist"><button type="button" role="tab" data-act="tab" data-tab="control" aria-selected="' + (store.tab === "control") + '">Control ' + pending.length + '</button><button type="button" role="tab" data-act="tab" data-tab="done" aria-selected="' + (store.tab === "done") + '">Controladas ' + doneCount + '</button></div><label class="search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" aria-label="Buscar cubierta" placeholder="Código o medida" enterkeyhint="search" value="' + esc(query) + '">' + (query ? '<button class="icon-btn" type="button" data-act="clear" aria-label="Borrar búsqueda"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' : "") + "</label></header>" + body + sheetHtml + resetHtml;
+      app.innerHTML = '<div class="top"><div><p class="eyebrow">Unión</p><h1>Control de stock</h1></div></div><div class="actions"><button class="ghost" type="button" data-act="ask-reset"' + (doneCount === 0 ? " disabled" : "") + '><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Reiniciar stock</button><button class="ghost" type="button" data-act="download"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 4v10"/><path d="m8 10 4 4 4-4"/><path d="M5 19h14"/></svg>Descargar PDF</button></div><header class="sticky"><div class="seg seg-3" role="tablist">' + DEPOTS.map((option) => '<button type="button" role="tab" data-act="depot" data-depot="' + option.id + '" aria-selected="' + (option.id === store.depot) + '">' + option.label + "</button>").join("") + '</div><p class="meta">' + esc(meta.source) + " · " + total + ' con stock</p><div class="bar" aria-hidden="true"><span style="width:' + progress + '%"></span></div><p class="progress-label">' + doneCount + " de " + total + ' controladas</p><div class="seg seg-2" role="tablist"><button type="button" role="tab" data-act="tab" data-tab="control" aria-selected="' + (store.tab === "control") + '">Control ' + pending.length + '</button><button type="button" role="tab" data-act="tab" data-tab="done" aria-selected="' + (store.tab === "done") + '">Controladas ' + doneCount + '</button></div><label class="search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" aria-label="Buscar cubierta" placeholder="Código o medida" enterkeyhint="search" value="' + esc(query) + '">' + (query ? '<button class="icon-btn" type="button" data-act="clear" aria-label="Borrar búsqueda"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' : "") + "</label></header>" + body + sheetHtml + resetHtml;
 
       document.body.style.overflow = sheet || confirmReset ? "hidden" : "";
       if (focusId) {
@@ -353,6 +355,192 @@
       sheet = null;
       save();
       render();
+    }
+
+    function pdfText(value) {
+      const map = {
+        "á": "\\341", "é": "\\351", "í": "\\355", "ó": "\\363", "ú": "\\372",
+        "Á": "\\301", "É": "\\311", "Í": "\\315", "Ó": "\\323", "Ú": "\\332",
+        "ñ": "\\361", "Ñ": "\\321", "ü": "\\374", "Ü": "\\334", "¿": "\\277", "¡": "\\241"
+      };
+      let out = "";
+      for (const ch of String(value ?? "")) {
+        if (map[ch]) out += map[ch];
+        else if (ch === "\\") out += "\\\\";
+        else if (ch === "(") out += "\\(";
+        else if (ch === ")") out += "\\)";
+        else if (ch === "\n" || ch === "\r" || ch === "\t") out += " ";
+        else if (ch.charCodeAt(0) < 32 || ch.charCodeAt(0) > 126) out += "?";
+        else out += ch;
+      }
+      return out;
+    }
+
+    function wrapPdf(value, size, width) {
+      const max = Math.max(12, Math.floor(width / (size * 0.5)));
+      const words = String(value ?? "").split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      for (const word of words) {
+        const next = line ? line + " " + word : word;
+        if (next.length > max && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = next;
+        }
+      }
+      if (line) lines.push(line);
+      return lines.length ? lines : [""];
+    }
+
+    function makePdf(streams) {
+      const pageIds = [];
+      const contentIds = [];
+      let next = 5;
+      streams.forEach(() => {
+        pageIds.push(next++);
+        contentIds.push(next++);
+      });
+      const chunks = [];
+      function add(id, content) {
+        chunks[id] = id + " 0 obj\n" + content + "\nendobj\n";
+      }
+      add(1, "<< /Type /Catalog /Pages 2 0 R >>");
+      add(2, "<< /Type /Pages /Kids [" + pageIds.map((id) => id + " 0 R").join(" ") + "] /Count " + streams.length + " >>");
+      add(3, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+      add(4, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+      streams.forEach((stream, index) => {
+        add(pageIds[index], "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents " + contentIds[index] + " 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>");
+        add(contentIds[index], "<< /Length " + stream.length + " >>\nstream\n" + stream + "\nendstream");
+      });
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      for (let id = 1; id < next; id++) {
+        offsets[id] = pdf.length;
+        pdf += chunks[id];
+      }
+      const xref = pdf.length;
+      pdf += "xref\n0 " + next + "\n";
+      pdf += "0000000000 65535 f \n";
+      for (let id = 1; id < next; id++) pdf += String(offsets[id]).padStart(10, "0") + " 00000 n \n";
+      pdf += "trailer << /Size " + next + " /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF";
+      return pdf;
+    }
+
+    function downloadResults() {
+      const list = catalog();
+      const bag = store.counts[store.depot];
+      const place = depotMeta().label;
+      const rows = [];
+      let okCount = 0;
+      for (const item of list) {
+        const counted = bag[item.codigo];
+        if (counted === undefined) continue;
+        const expected = item[store.depot];
+        if (counted === expected) okCount += 1;
+        else rows.push({ item, counted, expected, kind: counted < expected ? "faltan" : "sobran" });
+      }
+      rows.sort((a, b) => a.item.codigo.localeCompare(b.item.codigo, "es"));
+      const faltan = rows.filter((row) => row.kind === "faltan");
+      const sobran = rows.filter((row) => row.kind === "sobran");
+      const pages = [];
+      let cmds = [];
+      let y = 800;
+      const left = 40;
+      const right = 555;
+      const bottom = 46;
+
+      function ensure(height) {
+        if (y - height < bottom && y < 740) newPage();
+      }
+
+      function draw(value, size, bold, gray) {
+        const lead = size + 5;
+        ensure(lead);
+        cmds.push(gray + " " + gray + " " + gray + " rg");
+        cmds.push("BT");
+        cmds.push("/" + (bold ? "F2" : "F1") + " " + size + " Tf");
+        cmds.push("1 0 0 1 " + left + " " + (y - size) + " Tm");
+        cmds.push("(" + pdfText(value) + ") Tj");
+        cmds.push("ET");
+        y -= lead;
+      }
+
+      function rule() {
+        ensure(10);
+        cmds.push("0.82 0.82 0.82 RG");
+        cmds.push("0.6 w");
+        cmds.push(left + " " + (y - 2) + " m " + right + " " + (y - 2) + " l S");
+        y -= 12;
+      }
+
+      function newPage() {
+        if (cmds.length) pages.push(cmds);
+        cmds = [];
+        y = 804;
+        draw("Unión", 9, false, 0.45);
+        draw("Control de stock · " + place, 16, true, 0);
+        draw("Cubiertas a verificar", 11, false, 0.28);
+        const when = new Date().toLocaleString("es-AR");
+        draw(when + "  ·  " + rows.length + " no coinciden", 9, false, 0.45);
+        rule();
+      }
+
+      function section(title, group) {
+        if (!group.length) return;
+        ensure(28);
+        y -= 4;
+        draw(title + "  ·  " + group.length, 12, true, 0);
+        y -= 2;
+        group.forEach((row, index) => {
+          const lines = wrapPdf("Descripción: " + row.item.descripcion, 10, right - left);
+          ensure(16 + lines.length * 15 + 20);
+          draw("Código: " + row.item.codigo, 11, true, 0);
+          lines.forEach((line) => draw(line, 10, false, 0.18));
+          draw("Cantidad: " + row.expected + "    Físico: " + row.counted + "    " + verdictLabel(row.expected, row.counted), 10, true, 0);
+          if (index < group.length - 1) {
+            y -= 3;
+            cmds.push("0.9 0.9 0.9 RG");
+            cmds.push("0.4 w");
+            cmds.push(left + " " + y + " m " + right + " " + y + " l S");
+            y -= 8;
+          } else {
+            y -= 6;
+          }
+        });
+      }
+
+      newPage();
+      if (!rows.length) {
+        draw("No hay cubiertas para corroborar.", 12, true, 0);
+        y -= 4;
+        if (okCount) draw("Las " + okCount + " cubiertas controladas coinciden con el stock digital.", 10, false, 0.25);
+        else draw("Todavía no hay diferencias en este depósito.", 10, false, 0.25);
+      } else {
+        draw(okCount + " OK  ·  " + faltan.length + " faltan  ·  " + sobran.length + " sobran", 10, false, 0.25);
+        y -= 6;
+        section("Faltan", faltan);
+        section("Sobran", sobran);
+      }
+      if (cmds.length) pages.push(cmds);
+
+      const streams = pages.map((page, index) => {
+        const footer = "0.45 0.45 0.45 rg\nBT\n/F1 8 Tf\n1 0 0 1 40 28 Tm\n(" + pdfText("Hoja " + (index + 1) + " de " + pages.length) + ") Tj\nET";
+        return page.join("\n") + "\n" + footer;
+      });
+      const pdf = makePdf(streams);
+      const bytes = new Uint8Array(pdf.length);
+      for (let i = 0; i < pdf.length; i++) bytes[i] = pdf.charCodeAt(i);
+      const blob = new Blob([bytes], { type: "application/pdf" });
+      const link = document.createElement("a");
+      const stamp = new Date().toISOString().slice(0, 10);
+      link.href = URL.createObjectURL(blob);
+      link.download = "verificar-" + store.depot + "-" + stamp + ".pdf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1500);
     }
 
     app.addEventListener("click", (event) => {
@@ -396,6 +584,8 @@
       } else if (act === "ask-reset") {
         confirmReset = true;
         render();
+      } else if (act === "download") {
+        downloadResults();
       } else if (act === "cancel-reset") {
         confirmReset = false;
         render();
