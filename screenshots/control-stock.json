@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8080/control-stock.html",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Control de stock",
+      "hasCanvas": false,
+      "bodyTextLen": 43816,
+      "bodyTextHash": "80778356509ef2fe3acdd00523a01afd627447006fbec82b03d22e7a53a49f0a",
+      "bodyTextPrefix": "UNIÓN Control de stock Reiniciar Olavarría Córdoba Polo B) TRUCK",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/control-stock.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Control de stock",
+      "hasCanvas": false,
+      "bodyTextLen": 43816,
+      "bodyTextHash": "80778356509ef2fe3acdd00523a01afd627447006fbec82b03d22e7a53a49f0a",
+      "bodyTextPrefix": "UNIÓN Control de stock Reiniciar Olavarría Córdoba Polo B) TRUCK",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/control-stock-mobile.png"
+    }
+  },
+  "brandWarnings": [
+    "BRAND NOTE: no custom public/og.jpg — the platform will serve the og.grok.me placeholder. Custom cards are the default for games of every kind (DOM board/word games included), whimsical apps, creative tools, and brand-forward pages — only plain utilities (converters, CRUD trackers, admin dashboards) keep the placeholder. If this app is not a plain utility, finish the brand-asset pass per /workspace/.grok/skills/og/SKILL.md."
+  ],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/control-stock.json"
+}
